@@ -1,0 +1,269 @@
+Respuestas vacías en las preguntas 10 a 16: 0 
+
+
+======================================================================
+ A. DESCRIPCIÓN DE LOS ENCUESTADOS
+======================================================================
+Número de encuestados: n = 54 
+
+Género (%):
+x
+                  Femenino                  Masculino 
+                      42.6                       55.6 
+Prefiero no decirlo / Otro 
+                       1.9 
+
+Edad:
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  20.00   22.00   23.00   23.54   25.00   34.00 
+
+Ciclo:
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  4.000   6.000   7.000   7.481   9.000  10.000 
+
+Facultad:
+
+Economía y Planificación                 Ciencias      Ciencias Forestales 
+                      37                        9                        2 
+ Industrias Alimentarias                Agronomía      Ingeniería Agrícola 
+                       2                        1                        1 
+               Pesquería                Zootecnia 
+                       1                        1 
+
+Turno con más clases (%):
+x
+ Mañana   Tarde Partido   Noche 
+   48.1    24.1    22.2     5.6 
+
+Horas seguidas en un mismo salón (%):
+x
+   1 a 2 horas    3 a 4 horas Más de 4 horas 
+          48.1           38.9           13.0 
+
+Estado de la ventilación del aula más calurosa:
+                                  n porcentaje
+Ventiladores malogrados/insuf.   23       42.6
+Ventiladores botan aire caliente 17       31.5
+Sin equipo (solo ventanas)        7       13.0
+Aire acond. malogrado/apagado     4        7.4
+Ventilación operativa             3        5.6
+
+% con ventilación que NO funciona bien: 94.4 %
+
+
+======================================================================
+ A.5 RESUMEN DE LAS PREGUNTAS 10 A 16 (escala 1-5)
+======================================================================
+                     Media Mediana Pct_4y5
+Calor en aula         4.31     4.5    85.2
+Bochorno encerrado    4.15     4.0    77.8
+Malestar físico       3.89     4.0    64.8
+Afecta concentración  4.19     5.0    72.2
+Sol entre módulos     4.56     5.0    88.9
+Apoyo a aire acond.   4.69     5.0    94.4
+Prioriza eco          3.70     4.0    63.0
+
+
+======================================================================
+ B.4 ¿CUÁNTOS GRUPOS? (codo y silueta)
+======================================================================
+  k   SCW Baja_pct Silueta
+1 1 371.0       NA      NA
+2 2 267.9     27.8   0.254
+3 3 227.6     15.0   0.234
+4 4 197.1     13.4   0.217
+5 5 171.3     13.1   0.225
+6 6 145.6     15.0   0.258
+Decisión: k = 3. Hasta 3 grupos la SCW baja bastante (27.8 % y 15 %);
+ después baja poco. Con 2 grupos solo se separa a los 'muy afectados' del
+ resto; con 3 aparece además un grupo poco afectado, útil para decidir.
+
+
+======================================================================
+ B.5 AJUSTE CON K-MEANS
+======================================================================
+Estudiantes que cambiaron de grupo: 3 de 54 
+    Kmeans
+Ward  1  2  3
+   1 21  3  0
+   2  0 24  0
+   3  0  0  6
+
+
+======================================================================
+ B.6 TAMAÑO DE CADA PERFIL
+======================================================================
+                     n porcentaje
+Críticos            27       50.0
+Afectados moderados 21       38.9
+Poco afectados       6       11.1
+
+Silueta promedio total: 0.26 
+           Críticos Afectados moderados      Poco afectados 
+               0.42                0.11                0.12 
+Estudiantes con silueta negativa (posiblemente mal ubicados): 3 
+
+
+======================================================================
+ B.8 PERFIL DE CADA GRUPO
+======================================================================
+Promedios (escala 1-5):
+                     Críticos Afectados moderados Poco afectados Total
+Calor en aula            4.85                3.90           3.33  4.31
+Bochorno encerrado       4.85                3.48           3.33  4.15
+Malestar físico          4.48                3.29           3.33  3.89
+Afecta concentración     4.78                3.86           2.67  4.19
+Sol entre módulos        4.96                4.52           2.83  4.56
+Apoyo a aire acond.      4.93                4.57           4.00  4.69
+Prioriza eco             3.59                3.90           3.50  3.70
+
+% que respondió 4 o 5:
+                     Críticos Afectados moderados Poco afectados
+Calor en aula             100                  76             50
+Bochorno encerrado        100                  57             50
+Malestar físico            89                  43             33
+Afecta concentración       96                  62              0
+Sol entre módulos         100                 100              0
+Apoyo a aire acond.        96                  95             83
+Prioriza eco               52                  76             67
+
+Índice de afectación promedio:
+           Críticos Afectados moderados      Poco afectados 
+               4.79                3.81                3.10 
+
+
+======================================================================
+ B.9 CARACTERÍSTICAS DE CADA GRUPO (% dentro de cada perfil)
+======================================================================
+
+-- Estado de la ventilación --
+                     v
+                      Ventiladores malogrados/insuf.
+  Críticos                                        37
+  Afectados moderados                             57
+  Poco afectados                                  17
+                     v
+                      Ventiladores botan aire caliente
+  Críticos                                          37
+  Afectados moderados                               24
+  Poco afectados                                    33
+                     v
+                      Sin equipo (solo ventanas) Aire acond. malogrado/apagado
+  Críticos                                    19                             4
+  Afectados moderados                          0                            14
+  Poco afectados                              33                             0
+                     v
+                      Ventilación operativa
+  Críticos                                4
+  Afectados moderados                     5
+  Poco afectados                         17
+
+-- Horas seguidas en el mismo salón --
+                     v
+                      1 a 2 horas 3 a 4 horas Más de 4 horas
+  Críticos                     48          30             22
+  Afectados moderados          48          48              5
+  Poco afectados               50          50              0
+
+-- Turno --
+                     v
+                      Mañana Tarde Partido Noche
+  Críticos                48    26      19     7
+  Afectados moderados     43    24      29     5
+  Poco afectados          67    17      17     0
+
+-- Acción prioritaria que eligieron --
+                     v
+                      Instalar aire acond. Reparar equipos existentes
+  Críticos                              52                         26
+  Afectados moderados                   29                         14
+  Poco afectados                        67                         17
+                     v
+                      Aislante térmico + extractores Reprogramar cursos
+  Críticos                                        11                  4
+  Afectados moderados                             29                 14
+  Poco afectados                                   0                 17
+                     v
+                      Sombra en caminos
+  Críticos                            7
+  Afectados moderados                14
+  Poco afectados                      0
+
+
+======================================================================
+ C.1 SPEARMAN: CALOR (P10) vs. CONCENTRACIÓN (P13)
+======================================================================
+
+	Spearman's rank correlation rho
+
+data:  datos$P10_calor and datos$P13_concentracion
+S = 12144, p-value = 2.824e-05
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+      rho 
+0.5370892 
+
+Matriz de correlaciones de Spearman entre todas las preguntas:
+                  P10_calor P11_bochorno P12_malestar P13_concentracion
+P10_calor              1.00         0.68         0.56              0.54
+P11_bochorno           0.68         1.00         0.58              0.43
+P12_malestar           0.56         0.58         1.00              0.54
+P13_concentracion      0.54         0.43         0.54              1.00
+P14_sol_caminos        0.46         0.49         0.34              0.52
+P15_apoyo_aire         0.51         0.36         0.18              0.33
+P16_eco                0.20         0.05         0.21              0.02
+                  P14_sol_caminos P15_apoyo_aire P16_eco
+P10_calor                    0.46           0.51    0.20
+P11_bochorno                 0.49           0.36    0.05
+P12_malestar                 0.34           0.18    0.21
+P13_concentracion            0.52           0.33    0.02
+P14_sol_caminos              1.00           0.30    0.01
+P15_apoyo_aire               0.30           1.00    0.21
+P16_eco                      0.01           0.21    1.00
+
+
+======================================================================
+ C.2a KRUSKAL-WALLIS: ÍNDICE DE AFECTACIÓN SEGÚN PERFIL
+======================================================================
+
+	Kruskal-Wallis rank sum test
+
+data:  indice by perfil
+Kruskal-Wallis chi-squared = 42.81, df = 2, p-value = 5.057e-10
+
+
+
+======================================================================
+ C.2b KRUSKAL-WALLIS: ÍNDICE DE AFECTACIÓN SEGÚN TURNO
+======================================================================
+  turno_c indice.n indice.media
+1  Mañana    26.00         4.15
+2   Tarde    13.00         4.26
+3 Partido    12.00         4.28
+4   Noche     3.00         4.40
+
+	Kruskal-Wallis rank sum test
+
+data:  indice by turno_c
+Kruskal-Wallis chi-squared = 0.46122, df = 3, p-value = 0.9273
+
+
+
+======================================================================
+ C.3 CHI-CUADRADO: ¿HAY UNA ACCIÓN PREFERIDA? (P17)
+======================================================================
+                               Observado Esperado Porcentaje
+Instalar aire acond.                  24     10.8       44.4
+Reparar equipos existentes            11     10.8       20.4
+Aislante térmico + extractores         9     10.8       16.7
+Reprogramar cursos                     5     10.8        9.3
+Sombra en caminos                      5     10.8        9.3
+
+	Chi-squared test for given probabilities
+
+data:  obs
+X-squared = 22.667, df = 4, p-value = 0.0001476
+
+
+
+Listo: gráficos en /graficos y base con perfiles en /salidas

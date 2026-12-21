@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aulas bajo calor — Informe Gerencial y Tablero BI | UNALM</title>
+  <meta name="description" content="Informe gerencial y tablero interactivo tipo Power BI sobre confort térmico y rendimiento académico en la UNALM. Encuesta n = 54, análisis de clúster Ward + K-means y pruebas en R.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ======================= CABECERA ======================= -->
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="#informe" aria-label="Aulas bajo calor, inicio">
+        <svg viewBox="0 0 54 34" aria-hidden="true">
+          <path d="M3 12c8-8 16-8 24 0s16 8 24 0" fill="none" stroke="#8a3ffc" stroke-width="6" stroke-linecap="round"/>
+          <path d="M3 25c8-8 16-8 24 0s16 8 24 0" fill="none" stroke="#ff6b12" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+        <span>
+          <b>Aulas bajo calor</b>
+          <small>Informe Gerencial · Estadística Aplicada I, UNALM</small>
+        </span>
+      </a>
+
+      <nav class="tabs" aria-label="Vistas">
+        <a href="#informe" aria-current="page">Informe</a>
+        <a href="#tablero-bi">Tablero BI</a>
+        <a href="#perfiles">Perfiles</a>
+        <a href="#metodo-r">Método R</a>
+      </nav>
+
+      <a class="dl-top" href="descargas/Informe_Ejecutivo_Confort_Termico_UNALM.docx" download="Informe_Ejecutivo_Confort_Termico_UNALM.docx" title="Descargar Informe Gerencial en Word">
+        <span aria-hidden="true">⬇</span><span class="dl-txt">Descargar Informe Gerencial</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================================================================
+         VISTA 1: INFORME GERENCIAL (COMPACTO Y MEJORADO)
+         ================================================================ -->
+    <div class="view on" id="v-informe">
+
+      <section class="hero">
+        <div class="wrap">
+          <div class="hero-grid">
+            <div>
+              <h1>¿Qué pasa cuando el aula se calienta?</h1>
+              <p class="sub">Confort térmico y rendimiento académico en la UNALM</p>
+              <span class="under v"></span>
+              <div class="hero-rotator" id="heroRotator">
+                <div class="big fade-swap" id="heroBig"><span id="heroNum">94.4</span><small>%</small></div>
+                <p class="what fade-swap" id="heroWhat">estudia en un aula cuya ventilación no funciona bien.</p>
+                <p class="mute fade-swap" id="heroDetail">51 de 54 estudiantes tienen ventiladores malogrados, aire caliente o sin equipo.</p>
+                <div class="hero-dots" id="heroDots" role="tablist" aria-label="Conclusiones principales"></div>
+              </div>
+              <div class="hero-links">
+                <a class="dl-hero" href="descargas/Informe_Ejecutivo_Confort_Termico_UNALM.docx" download="Informe_Ejecutivo_Confort_Termico_UNALM.docx">⬇ Descargar Informe Gerencial</a>
+                <a class="cta" href="#tablero-bi">Abrir Tablero BI <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+            <div class="ill">
+              <img src="img/portada_lamolina.png" alt="Aula isométrica de la Universidad Nacional Agraria La Molina bajo luz solar directa" width="1672" height="941">
+            </div>
+          </div>
+          <div class="strip">
+            <b>Hallazgo ejecutivo</b>
+            <span>94.4 % sin ventilación operativa · 50 % en situación crítica · 94.4 % apoya climatizar</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="conclusiones">
+        <div class="wrap">
+          <h2>Conclusiones clave para decidir</h2>
+          <span class="under"></span>
+          <p class="lead">Encuesta a 54 estudiantes de pregrado (17–19 dic. 2026), segmentación Ward + K-means en R y cuatro pruebas del curso con α = 0.05.</p>
+
+          <div class="board">
+            <article class="tile w3">
+              <span class="tag o">Análisis de clúster (Ward + K-means)</span>
+              <div class="n o">27 de 54</div>
+              <h3>La mitad está en situación crítica (50 %)</h3>
+              <p>Se identificaron 3 perfiles estables (solo 3 de 54 cambiaron al refinar con k-means). En el grupo Crítico, 100 % califica el calor con 4–5, 96 % pierde concentración y 89 % sufre malestar físico.</p>
+              <div class="stack" role="img" aria-label="Críticos 50 %, moderados 39 %, poco afectados 11 %">
+                <i style="width:50%;background:var(--org)" data-tip="<b>Críticos: 27 de 54 (50 %)</b>Afectación máxima (4.79 / 5). El 100 % siente calor alto, 96 % pierde concentración y 89 % sufre malestar físico.<small>Es el grupo prioritario para climatizar.</small>"></i>
+                <i style="width:38.9%;background:var(--vio)" data-tip="<b>Afectados moderados: 21 de 54 (38.9 %)</b>Afectación media-alta (3.81 / 5). Sufren sobre todo el sol entre módulos (100 %) y ventiladores malogrados.<small>Piden aislar techos, reparar y sombra.</small>"></i>
+                <i style="width:11.1%;background:var(--pink)" data-tip="<b>Poco afectados: 6 de 54 (11.1 %)</b>Afectación menor (3.10 / 5). El calor no baja su concentración (2.67 / 5), pero el 83 % igual apoya climatizar.<small>Grupo de referencia, no prioridad.</small>"></i>
+              </div>
+              <p class="small">Críticos 50.0 % (afectación 4.79 / 5) · Moderados 38.9 % (3.81 / 5) · Poco afectados 11.1 % (3.10 / 5)</p>
+            </article>
+
+            <article class="tile w3">
+              <span class="tag">Prueba por turnos · Sin diferencia (p = 0.93)</span>
+              <div class="n v">El turno no influye</div>
+              <h3>La causa es la infraestructura, no el horario</h3>
+              <p>El nivel de afectación por calor es casi igual en todos los turnos (escala de 1 = nada a 5 = máximo). Reprogramar cursos no resuelve el problema; hay que mejorar el aula.</p>
+              <div class="minis" aria-label="Nivel promedio de afectación por turno en escala de 1 a 5">
+                <div data-tip="<b>Turno Mañana · 4.15 / 5</b>26 de 54 estudiantes (48.1 %). Aunque es el turno más temprano, el calor ya golpea con fuerza.<small>Kruskal-Wallis p = 0.93: igual que los demás turnos.</small>"><i style="height:36px"></i><span>Mañana</span><b>4.15 / 5</b></div>
+                <div data-tip="<b>Turno Tarde · 4.26 / 5</b>13 de 54 estudiantes (24.1 %). Afectación prácticamente igual al promedio general (4.22 / 5).<small>Mover cursos de la tarde a la mañana no resuelve el problema.</small>"><i style="height:37px"></i><span>Tarde</span><b>4.26 / 5</b></div>
+                <div data-tip="<b>Turno Partido · 4.28 / 5</b>12 de 54 estudiantes (22.2 %). Combinan clases en distintos horarios y sufren el mismo bochorno en aula.<small>Confirma que la causa es la infraestructura.</small>"><i style="height:38px"></i><span>Partido</span><b>4.28 / 5</b></div>
+                <div data-tip="<b>Turno Noche · 4.40 / 5</b>Solo 3 estudiantes (5.6 %). Es un subgrupo muy pequeño, pero incluso de noche el bochorno encerrado persiste.<small>Dato referencial por muestra pequeña.</small>"><i style="height:40px"></i><span>Noche</span><b>4.40 / 5</b></div>
+              </div>
+            </article>
+
+            <article class="tile">
+              <span class="tag">Correlación de Spearman · Confirmada</span>
+              <div class="n v">ρ = 0.54</div>
+              <h3>Más calor, peor concentración</h3>
+              <p>Relación positiva moderada y estadísticamente significativa (p &lt; 0.001): es un problema de rendimiento académico, no solo comodidad.</p>
+            </article>
+
+            <article class="tile">
+              <span class="tag o">Estado de ventilación</span>
+              <div class="n o">3 de 54</div>
+              <h3>tienen ventilación operativa</h3>
+              <p>El 94.4 % estudia con ventiladores malogrados (42.6 %), que botan aire caliente (31.5 %) o sin equipo (13 %).</p>
+            </article>
+
+            <article class="tile">
+              <span class="tag">Prueba Chi-cuadrado · Confirmada</span>
+              <div class="n v">44.4 %</div>
+              <h3>elige aire acondicionado</h3>
+              <p>24 votos frente a 10.8 esperados si hubiera empate (χ² = 22.67, p &lt; 0.001), seguido por reparar equipos (20.4 %).</p>
+            </article>
+          </div>
+
+          <!-- Resumen compacto de las 4 pruebas estadísticas -->
+          <div class="summary-box">
+            <h3 style="margin-bottom:6px">Qué confirman las 4 pruebas estadísticas del curso</h3>
+            <p class="guide" style="margin-bottom:12px"><b>Cómo leer esta tabla:</b> si el valor <i>p</i> es menor a 0.05, el hallazgo es real y no producto del azar. Si es mayor a 0.05, no hay diferencia significativa.</p>
+            <div class="tscroll">
+              <table class="tb">
+                <thead>
+                  <tr><th>Pregunta de decisión</th><th>Respuesta directa</th><th>Prueba y resultado</th><th>Qué implica para la UNALM</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><b>¿El calor afecta la concentración?</b></td><td><b>Sí</b> (confirmado)</td><td>Spearman (Sem. 11) · ρ = 0.54 · p &lt; 0.001</td><td>A mayor calor en aula, menor rendimiento académico.</td></tr>
+                  <tr><td><b>¿Los 3 perfiles son realmente distintos?</b></td><td><b>Sí</b> (confirmado)</td><td>Kruskal-Wallis (Sem. 10) · H = 42.81 · p &lt; 0.001</td><td>Justifica priorizar al 50 % crítico (4.79 / 5 vs 3.10 / 5).</td></tr>
+                  <tr><td><b>¿El calor golpea más en algún turno?</b></td><td><b>No</b> (igual todo el día)</td><td>Kruskal-Wallis (Sem. 10) · H = 0.46 · p = 0.93</td><td>Cambiar horarios no sirve; hay que mejorar el salón.</td></tr>
+                  <tr><td><b>¿Hay una mejora claramente preferida?</b></td><td><b>Sí</b> (confirmado)</td><td>Chi-cuadrado (Sem. 2) · χ² = 22.67 · p &lt; 0.001</td><td>Climatizar (44 %) y reparar equipos (20 %) lideran.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" style="padding-top:0">
+        <div class="wrap two">
+          <div>
+            <h2>¿Cuánto afecta cada aspecto del calor?</h2>
+            <span class="under"></span>
+            <p class="lead">Cada aspecto se evaluó del 1 (nada) al 5 (muchísimo). Mostramos qué porcentaje marcó 4 o 5 (afectación alta) y su puntaje promedio sobre 5.</p>
+            <div class="meters" id="meters"></div>
+            <a class="btnline" href="#tablero-bi"><span class="r">BI</span>Explorar datos interactivos en el Tablero BI</a>
+          </div>
+          <div>
+            <img class="blend" src="img/aula_ventilador.webp" alt="Ilustración de un aula con un ventilador de techo que mueve aire caliente" width="760" height="846">
+            <p class="concept">Ilustración conceptual</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" style="padding-top:0">
+        <div class="wrap">
+          <h2>Realidad de los pabellones y muestra estudiada</h2>
+          <span class="under v"></span>
+          <p class="lead">Pabellones de un piso con techos planos expuestos al sol todo el día y aulas con bloques prolongados donde las ventanas no bastan.</p>
+          <div class="photos">
+            <figure>
+              <img src="img/campus.webp" alt="Pabellones de un piso de la UNALM con techos planos y caminos sin techar" loading="lazy" data-zoom>
+              <figcaption><b>Techos planos y caminos al sol</b>Al 88.9 % le afecta caminar entre módulos sin pasillos techados.</figcaption>
+            </figure>
+            <figure>
+              <img src="img/salon.webp" alt="Aula regular de la UNALM llena de estudiantes durante una evaluación" loading="lazy" data-zoom>
+              <figcaption><b>Exposición prolongada</b>El 51.9 % permanece 3 horas o más seguidas en el mismo salón.</figcaption>
+            </figure>
+          </div>
+
+          <div class="demo-strip">
+            <span>Muestra: <b>n = 54 (0 vacíos)</b></span>
+            <span>Facultad: <b>Economía y Planificación 68.5 % (37)</b> · Ciencias 16.7 % (9) · otras 6 facultades 14.8 % (8)</span>
+            <span>Edad mediana: <b>23 años</b> (20–34)</span>
+            <span>Ciclo mediano: <b>7.º ciclo</b> (4.º–10.º)</span>
+            <span>Género: <b>55.6 % M · 42.6 % F</b></span>
+          </div>
+
+          <div class="vent">
+            <h3>Estado real de la ventilación en el aula más calurosa</h3>
+            <div class="hb" id="vent"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec turno">
+        <div class="wrap">
+          <div>
+            <h2>¿En qué turno estudian?</h2>
+            <span class="under"></span>
+            <div class="chip">54 respuestas · Kruskal-Wallis p = 0.93</div>
+            <div class="tbars" id="tbars"></div>
+          </div>
+          <aside class="explore">
+            <h3>Explorar por turno</h3>
+            <span class="under" style="width:60px;margin:8px 0 0"></span>
+            <div class="opts" id="opts"></div>
+            <div class="readout" id="readout" aria-live="polite"></div>
+          </aside>
+        </div>
+        <svg class="sunset" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+          <circle cx="1010" cy="170" r="80" fill="#ffc27d"/>
+          <path d="M0 150 C260 100 520 180 800 140 S1240 95 1440 130 V200 H0Z" fill="#f2d0e6"/>
+          <path d="M0 182 C300 140 600 196 900 166 S1300 146 1440 172 V200 H0Z" fill="#d8b8f5"/>
+        </svg>
+      </section>
+
+      <section class="sec prop" id="propuesta">
+        <div class="wrap">
+          <div>
+            <h2>Prioridad de inversión y propuesta</h2>
+            <span class="under"></span>
+            <p class="lead">Ante presupuesto limitado este año, las preferencias no son uniformes: climatizar y reparar concentran el 64.8 % de votos.</p>
+            <span class="pill o">Encuesta · Acción prioritaria</span>
+            <h3 style="margin-top:12px">Acción prioritaria elegida por los estudiantes</h3>
+            <div class="rank" id="rank"></div>
+            <p class="note">Línea punteada = esperado uniforme (10.8 votos · 20 %). Chi-cuadrado: χ² = 22.67, gl = 4, p &lt; 0.001.</p>
+          </div>
+          <aside class="plan">
+            <span class="pill v">Propuesta gerencial</span>
+            <h2>Plan «Aulas frescas UNALM»</h2>
+            <p class="mute small" style="margin-top:6px">Secuencia por retorno rápido e impacto: recuperar lo instalado primero y luego climatizar los salones críticos.</p>
+            <ol class="steps">
+              <li><div><b>Inventario técnico (Enero)</b><span>Catastro de equipos malogrados priorizando pabellones de 1 piso.</span></div></li>
+              <li><div><b>Reparar + aislante y extractores (0–3 meses · ALTA)</b><span>Resuelve la falla del 74.1 % con inversión rápida; beneficia a todos.</span></div></li>
+              <li><div><b>Sombra entre módulos (3–6 meses · MEDIA)</b><span>Mallas o pérgolas para Críticos y Moderados (100 % afectado por sol).</span></div></li>
+              <li><div><b>Piloto de aire acondicionado (6–12 meses · ALTA)</b><span>Aulas más calurosas y bloques largos, con contrato de mantenimiento.</span></div></li>
+              <li class="x"><div><b>Descartado: reprogramar cursos</b><span>Kruskal-Wallis demuestra afectación igual en todos los turnos (p = 0.93).</span></div></li>
+            </ol>
+            <img src="img/ventilador.webp" alt="Ilustración de un ventilador desarmado para mantenimiento" loading="lazy" width="760" height="457">
+          </aside>
+        </div>
+      </section>
+
+      <section class="sec" style="padding-top:0">
+        <div class="wrap">
+          <div class="goal">
+            <div>
+              <h2>Meta: reducir el grupo crítico del 50 % a menos del 25 %</h2>
+              <p style="margin-top:10px">Al cerrar la Fase 1 se repite la encuesta con una muestra ampliada para medir la mejora real.</p>
+              <ol>
+                <li><b>Enero 2027</b><span>Inventario de ventiladores/AA malogrados y medición física de temperatura.</span></li>
+                <li><b>Antes de 2027-I</b><span>Reparaciones, extractores y pintura aislante listos en pabellones críticos.</span></li>
+                <li><b>Cierre de ciclo</b><span>Nueva encuesta ampliada a otras facultades para comparar frente al 50 % actual.</span></li>
+              </ol>
+            </div>
+            <div class="gm" id="goalMeters">
+              <div data-tip="<b>Situación actual: 50 % Críticos</b>27 de 54 estudiantes están en situación térmica crítica (afectación promedio 4.79 / 5).<small>Línea base medida en diciembre de 2026.</small>"><div class="row"><span>Hoy: estudiantes críticos</span><span>50 %</span></div><div class="tr"><i data-w="50" style="background:var(--org)"></i></div></div>
+              <div data-tip="<b>Meta del Plan: menos de 25 % Críticos</b>Reducir al menos a la mitad el grupo crítico tras reparar equipos, aislar techos y climatizar aulas críticas.<small>Se verificará repitiendo la encuesta post-Fase 1.</small>"><div class="row"><span>Meta tras el plan</span><span>menos de 25 %</span></div><div class="tr"><i data-w="25" style="background:var(--vio2)"></i></div></div>
+              <p style="font-size:13.5px;margin:0"><strong>Limitación metodológica:</strong> muestra de 54 estudiantes por conveniencia (68.5 % FEP). Antes de inversiones mayores conviene ampliar la encuesta a todas las facultades.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="descargas" style="padding-top:0">
+        <div class="wrap">
+          <h2>Descargas del proyecto</h2>
+          <span class="under v"></span>
+          <div class="dls">
+            <a class="dl" href="descargas/Informe_Ejecutivo_Confort_Termico_UNALM.docx" download="Informe_Ejecutivo_Confort_Termico_UNALM.docx">
+              <span class="ic" style="background:#1f5fae">DOC</span>
+              <span><b>Informe en Word</b><span>Documento ejecutivo y anexos</span></span>
+            </a>
+            <a class="dl" href="descargas/Informe_Ejecutivo_Confort_Termico_UNALM.pdf" download="Informe_Ejecutivo_Confort_Termico_UNALM.pdf">
+              <span class="ic" style="background:#ff6b12">PDF</span>
+              <span><b>Informe en PDF</b><span>Listo para leer o imprimir</span></span>
+            </a>
+            <button class="dl" type="button" data-dl="rCode" data-fn="analisis_confort_termico.R">
+              <span class="ic" style="background:#8a3ffc">.R</span>
+              <span><b>Código R comentado</b><span>Script reproducible completo</span></span>
+            </button>
+            <button class="dl" type="button" data-dl="csvRaw" data-fn="base_con_perfiles.csv">
+              <span class="ic" style="background:#2f9e7a">CSV</span>
+              <span><b>Datos anónimos (54)</b><span>Respuestas, índice y perfil</span></span>
+            </button>
+            <button class="dl" type="button" data-dl="rOut" data-fn="salida_R.txt">
+              <span class="ic" style="background:#5e4a6e">TXT</span>
+              <span><b>Salida de R</b><span>Consola completa del análisis</span></span>
+            </button>
+            <a class="dl" href="#tablero-bi">
+              <span class="ic" style="background:#c2459a">BI</span>
+              <span><b>Ir al Tablero BI</b><span>Filtros, matriz y exportar CSV</span></span>
+            </a>
+          </div>
+          <p class="msg" id="dlMsg" role="status"></p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================
+         VISTA 2: TABLERO BI (DEDICADO, INTERACTIVO Y SIN RUIDO VISUAL)
+         ================================================================ -->
+    <div class="view" id="v-tablero-bi">
+      <section class="sec" style="padding-top:24px">
+        <div class="wrap">
+          <div class="bi-head">
+            <div>
+              <h1>Tablero interactivo BI</h1>
+              <p class="lead" style="margin-top:6px">Filtra los 54 registros reales por perfil, turno, ventilación o prioridad. También puedes hacer clic directo en cualquier barra o segmento.</p>
+            </div>
+            <button type="button" class="btnline" style="margin-top:0" id="btnBiCsv"><span class="r">↓</span>Exportar selección (.CSV)</button>
+          </div>
+
+          <!-- Filtros horizontales limpios (ningún texto cortado) -->
+          <div class="bi-filters" aria-label="Filtros del Tablero BI">
+            <div class="bi-field">
+              <label for="fPerfil">Perfil térmico</label>
+              <select id="fPerfil">
+                <option value="">Todos los perfiles (54)</option>
+                <option value="Críticos">Críticos (27)</option>
+                <option value="Afectados moderados">Afectados moderados (21)</option>
+                <option value="Poco afectados">Poco afectados (6)</option>
+              </select>
+            </div>
+            <div class="bi-field">
+              <label for="fTurno">Turno</label>
+              <select id="fTurno">
+                <option value="">Todos los turnos</option>
+                <option value="Mañana">Mañana (26)</option>
+                <option value="Tarde">Tarde (13)</option>
+                <option value="Partido">Partido (12)</option>
+                <option value="Noche">Noche (3)</option>
+              </select>
+            </div>
+            <div class="bi-field">
+              <label for="fVent">Estado de ventilación</label>
+              <select id="fVent">
+                <option value="">Todos los estados</option>
+                <option value="Ventiladores malogrados/insuf.">Ventiladores malogrados/insuf. (23)</option>
+                <option value="Ventiladores botan aire caliente">Ventiladores botan aire caliente (17)</option>
+                <option value="Sin equipo (solo ventanas)">Sin equipo (solo ventanas) (7)</option>
+                <option value="Aire acond. malogrado/apagado">Aire acond. malogrado/apagado (4)</option>
+                <option value="Ventilación operativa">Ventilación operativa (3)</option>
+              </select>
+            </div>
+            <div class="bi-field">
+              <label for="fPrio">Acción prioritaria</label>
+              <select id="fPrio">
+                <option value="">Todas las acciones</option>
+                <option value="Instalar aire acond.">Instalar aire acond. (24)</option>
+                <option value="Reparar equipos existentes">Reparar equipos existentes (11)</option>
+                <option value="Aislante térmico + extractores">Aislante térmico + extractores (9)</option>
+                <option value="Reprogramar cursos">Reprogramar cursos (5)</option>
+                <option value="Sombra en caminos">Sombra en caminos (5)</option>
+              </select>
+            </div>
+            <div class="bi-meta">
+              <span class="bi-count" id="biCount">54 / 54 (100 %)</span>
+              <button type="button" class="bi-reset" id="biReset" hidden>Limpiar</button>
+            </div>
+          </div>
+
+          <!-- Lectura rápida automática en lenguaje simple -->
+          <div class="bi-insight" id="biInsight" aria-live="polite"></div>
+
+          <!-- 4 KPIs limpios -->
+          <div class="bi-kpis" id="biKpis"></div>
+
+          <!-- 2x2 Gráficos interactivos -->
+          <div class="bi-grid">
+            <article class="bi-card">
+              <div class="bi-card-hd">
+                <div><h3>Distribución de perfiles</h3><p>Haz clic en cualquier perfil para filtrar todo el tablero</p></div>
+              </div>
+              <div class="bi-donut" id="biDonut"></div>
+            </article>
+
+            <article class="bi-card">
+              <div class="bi-card-hd">
+                <div><h3>Evaluación de los 7 aspectos clave</h3><p>Escala de 1 (nada) a 5 (muchísimo)</p></div>
+                <div class="bi-seg" id="biDimSeg">
+                  <button type="button" aria-pressed="true" data-dm="pct">% Alto (4 o 5)</button>
+                  <button type="button" aria-pressed="false" data-dm="mean">Promedio (1 a 5)</button>
+                </div>
+              </div>
+              <div class="bi-bars" id="biDims"></div>
+            </article>
+
+            <article class="bi-card">
+              <div class="bi-card-hd">
+                <div><h3>Estado de la ventilación en el aula</h3><p>Haz clic en una barra para filtrar por ese estado</p></div>
+              </div>
+              <div class="bi-bars" id="biVent"></div>
+            </article>
+
+            <article class="bi-card">
+              <div class="bi-card-hd">
+                <div><h3>Mejora elegida como prioridad</h3><p>Línea punteada = 20 % (si todas tuvieran el mismo apoyo)</p></div>
+              </div>
+              <div class="bi-bars" id="biPrio"></div>
+            </article>
+          </div>
+
+          <!-- Matriz dinámica resumen -->
+          <article class="bi-card" style="margin-bottom:16px">
+            <div class="bi-card-hd">
+              <div><h3>Tabla comparativa de promedios (escala 1 a 5)</h3><p>Agrupa los resultados según el criterio que elijas para comparar rápidamente</p></div>
+              <div class="bi-seg" id="biMxSeg">
+                <button type="button" aria-pressed="true" data-mx="perfil">Por Perfil</button>
+                <button type="button" aria-pressed="false" data-mx="turno">Por Turno</button>
+                <button type="button" aria-pressed="false" data-mx="vent">Por Ventilación</button>
+                <button type="button" aria-pressed="false" data-mx="prio">Por Prioridad</button>
+              </div>
+            </div>
+            <p class="guide"><b>Cómo leerla:</b> cada número es el promedio en escala de <b>1 (nada)</b> a <b>5 (muchísimo)</b>. «Afectación» resume calor, bochorno, malestar, concentración y sol. Los valores en <span class="hi-val">naranja (≥ 4.5 / 5)</span> señalan severidad crítica.</p>
+            <div class="tscroll" id="biMatrix"></div>
+          </article>
+
+          <!-- Tabla interactiva de los 54 registros -->
+          <article class="bi-card">
+            <div class="search-row">
+              <div>
+                <h3>Detalle por estudiante (54 respuestas anónimas)</h3>
+                <p class="small mute" style="margin:2px 0 0">Sincronizada con los filtros superiores · Haz clic en cualquier encabezado para ordenar</p>
+              </div>
+              <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+                <input type="search" class="search-in" id="biSearch" placeholder="Buscar por perfil, turno, ventilación…">
+                <button type="button" class="bi-reset" id="btnToggleCols">Ver las 7 preguntas</button>
+                <span class="small mute" id="biRowsInfo">54 filas</span>
+              </div>
+            </div>
+            <p class="guide"><b>Cómo leerla:</b> cada fila es un estudiante anónimo. Los puntajes van de <b>1 (nada)</b> a <b>5 (muchísimo)</b>; la fila final muestra el promedio del grupo filtrado.</p>
+            <div class="tscroll tall">
+              <table class="tb" id="biTable">
+                <thead id="biThead"></thead>
+                <tbody id="biTbody"></tbody>
+                <tfoot id="biTfoot"></tfoot>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================
+         VISTA 3: PERFILES (ESTÉTICA ORIGINAL + TOOLTIPS)
+         ================================================================ -->
+    <div class="view" id="v-perfiles">
+      <section class="sec pf" style="padding-top:26px">
+        <div class="wrap">
+          <div>
+            <h1>Dentro de los perfiles</h1>
+            <span class="under v"></span>
+            <p class="lead">Mapa real de las 54 respuestas (PC1 45.3 % × PC2 16.5 %). Pasa el cursor sobre cualquier estudiante para ver sus datos completos.</p>
+            <svg id="map" viewBox="0 0 680 420" role="img" aria-label="Mapa de los tres perfiles de estudiantes"></svg>
+            <div class="seg" id="seg" role="group" aria-label="Ver por pregunta">
+              <button type="button" aria-pressed="true" data-v="p10">Calor percibido</button>
+              <button type="button" aria-pressed="false" data-v="p12">Malestar</button>
+              <button type="button" aria-pressed="false" data-v="p13">Concentración</button>
+              <button type="button" aria-pressed="false" data-v="p14">Sol caminos</button>
+            </div>
+            <p class="note" style="text-align:center;max-width:none">El tamaño de cada punto refleja la puntuación (1 a 5) en la pregunta elegida.</p>
+          </div>
+          <aside class="side">
+            <div class="stabs" role="tablist">
+              <button type="button" role="tab" aria-selected="true" data-t="lec">Lectura</button>
+              <button type="button" role="tab" aria-selected="false" data-t="cod">Salida de R</button>
+            </div>
+            <div class="body" id="sideLec">
+              <h3 id="segTitle">Calor percibido por perfil</h3>
+              <p class="mute small" style="margin-top:8px" id="segText"></p>
+              <div class="means" id="means"></div>
+              <p class="note">Escala de <b>1 (nada)</b> a <b>5 (muchísimo)</b>. La diferencia entre los 3 perfiles está confirmada estadísticamente y no es por azar (Kruskal-Wallis: H = 42.81, p &lt; 0.001).</p>
+            </div>
+            <div class="body" id="sideCod" hidden>
+              <h3>Lo que dijo R</h3>
+              <p class="mute small" style="margin-top:8px">Estandarizamos P10–P16, aplicamos Ward y refinamos con k-means (solo 3 de 54 cambiaron de grupo).</p>
+              <div class="rout"><span>Salida de R (B.6)</span><pre>                     n  porcentaje
+Críticos            27     50.0
+Afectados moderados 21     38.9
+Poco afectados       6     11.1
+
+Silueta promedio total: 0.26
+  Críticos 0.42   Moderados 0.11   Poco afect. 0.12</pre></div>
+              <details class="out"><summary>Ver salida completa de R</summary><pre id="outSide"></pre></details>
+            </div>
+          </aside>
+        </div>
+
+        <div class="wrap">
+          <div class="cards">
+            <article class="pcard">
+              <div class="hd"><b style="color:var(--org)">27</b><span><span class="dot" style="background:var(--org)"></span><strong>Críticos</strong>, 50 %</span></div>
+              <dl>
+                <dt>Cómo son</dt><dd>100 % califica el calor y bochorno con 4 o 5, 96 % pierde concentración y 89 % tiene malestar físico (índice 4.79).</dd>
+                <dt>Dónde están</dt><dd>74 % con ventiladores malogrados o aire caliente y 19 % sin equipo. 22 % pasa más de 4 h seguidas en el mismo salón.</dd>
+                <dt>Qué piden</dt><dd>Aire acondicionado (52 %) o reparar los equipos (26 %).</dd>
+              </dl>
+            </article>
+            <article class="pcard">
+              <div class="hd"><b style="color:var(--vio)">21</b><span><span class="dot" style="background:var(--vio)"></span><strong>Afectados moderados</strong>, 39 %</span></div>
+              <dl>
+                <dt>Cómo son</dt><dd>Sienten calor, pero menos malestar físico (43 %). Lo que más les afecta es el sol entre módulos (100 %).</dd>
+                <dt>Dónde están</dt><dd>57 % con ventiladores malogrados y 14 % con el aire acondicionado apagado.</dd>
+                <dt>Qué piden</dt><dd>Aislante y extractores (29 %), aire (29 %) o sombra. 76 % prefiere opciones ecológicas.</dd>
+              </dl>
+            </article>
+            <article class="pcard">
+              <div class="hd"><b style="color:var(--pink)">6</b><span><span class="dot" style="background:var(--pink)"></span><strong>Poco afectados</strong>, 11 %</span></div>
+              <dl>
+                <dt>Cómo son</dt><dd>El calor no afecta su concentración (promedio 2.67) y el sol casi no les molesta (2.83).</dd>
+                <dt>Dato clave</dt><dd>Aun así, el 83 % apoya que se invierta en climatización.</dd>
+                <dt>Rol</dt><dd>Grupo de referencia (n = 6), no prioridad presupuestal.</dd>
+              </dl>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================
+         VISTA 4: MÉTODO R (100% OFFLINE)
+         ================================================================ -->
+    <div class="view" id="v-metodo-r">
+      <section class="mr-hero" style="padding-top:26px">
+        <div class="wrap">
+          <div>
+            <h1>Del dato al resultado</h1>
+            <p class="lead" style="margin-top:10px">Todo el análisis en R, paso a paso y en el orden del informe: salida real de consola, gráfico original ampliable e interpretación.</p>
+            <span class="under"></span>
+            <div class="legend">
+              <span><i style="background:var(--org)"></i>Descripción</span>
+              <span><i style="background:var(--vio)"></i>Análisis de clúster</span>
+              <span><i style="background:var(--ink)"></i>Pruebas del curso</span>
+            </div>
+          </div>
+          <img class="blend" src="img/pabellon_unalm.webp" alt="Ilustración de un pabellón de la UNALM bajo el sol" width="760" height="431">
+        </div>
+      </section>
+
+      <section class="sec" style="padding-top:16px">
+        <div class="wrap an">
+          <nav class="idx" aria-label="Pasos del análisis"><p class="idxh">Pasos del análisis</p><ol id="idx"></ol></nav>
+          <div id="steps"></div>
+        </div>
+      </section>
+
+      <section class="sec" style="padding-top:0">
+        <div class="wrap">
+          <h2>Código completo y salida de R</h2>
+          <span class="under v"></span>
+          <details class="out"><summary>Ver analisis_confort_termico.R</summary><pre id="codeFull"></pre></details>
+          <button type="button" class="btnline" style="margin-top:12px" data-copy="codeFull">Copiar todo el código R</button>
+          <details class="out"><summary>Ver salida completa de R (salida_R.txt)</summary><pre id="outFull"></pre></details>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <div id="tip" role="tooltip" aria-hidden="true"></div>
+
+  <dialog id="dlgImg">
+    <img id="dlgImgSrc" alt="">
+    <div style="text-align:center"><button type="button" class="dclose" data-close="dlgImg">Cerrar</button></div>
+  </dialog>
+
+  <script src="data_bundle.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

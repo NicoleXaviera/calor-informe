@@ -1,0 +1,6 @@
+# Respaldos locales y archivos temporales
+index_original_backup.html
+~$*.docx
+~$*.xlsx
+.DS_Store
+Thumbs.db
